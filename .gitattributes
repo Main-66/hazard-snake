@@ -1,0 +1,22 @@
+# Unity keeps text assets and meta files in UTF-8 with LF endings; force that on Windows too.
+* text=auto eol=lf
+
+# Binary assets - never convert or diff as text.
+*.unity binary
+*.prefab binary
+*.asset binary
+*.mat binary
+*.meta binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.tga binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.fbx binary
+*.dll binary
+*.so binary
+*.onnx binary
+*.pt binary

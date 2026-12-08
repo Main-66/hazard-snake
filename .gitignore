@@ -1,0 +1,61 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+.vscode/
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python training environment
+.venv/
+venv/
+.python310/
+.installer/
+.tmp/
+__pycache__/
+*.pyc
+
+# Training output (mlagents-learn --results-dir=results)
+results/
+*.pt
+checkpoint.*
+events.out.tfevents.*
+run_logs/
+training_status.json
+
+# ML-Agents writes timer dumps into Assets/ on every Play session
+Assets/ML-Agents/Timers/
+
+# Keep exactly one curated inference model: Assets/Models/SnakeBrain.onnx
+/Assets/Models/*
+!/Assets/Models/SnakeBrain.onnx
+!/Assets/Models/SnakeBrain.onnx.meta
