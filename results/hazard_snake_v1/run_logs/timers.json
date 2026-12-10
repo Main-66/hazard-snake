@@ -1,0 +1,54 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1796679823",
+        "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\B28\\Documents\\deepseek-harness\\default-workspace\\reinforcement learning\\HazardSnake\\.python310\\Scripts\\mlagents-learn Assets/Training/snake_config.yaml --run-id=hazard_snake_v1 --results-dir=results --resume",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.1.1+cpu",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1796679831"
+    },
+    "total": 7.745663600042462,
+    "count": 1,
+    "self": 0.010232300031930208,
+    "children": {
+        "run_training.setup": {
+            "total": 0.10322420002194121,
+            "count": 1,
+            "self": 0.10322420002194121
+        },
+        "TrainerController.start_learning": {
+            "total": 7.632207099988591,
+            "count": 1,
+            "self": 0.00012669991701841354,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 7.530291800037958,
+                    "count": 1,
+                    "self": 7.530291800037958
+                },
+                "trainer_threads": {
+                    "total": 1.200009137392044e-06,
+                    "count": 1,
+                    "self": 1.200009137392044e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 0.10178740002447739,
+                    "count": 1,
+                    "self": 0.02007120003690943,
+                    "children": {
+                        "RLTrainer._checkpoint": {
+                            "total": 0.08171619998756796,
+                            "count": 1,
+                            "self": 0.08171619998756796
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

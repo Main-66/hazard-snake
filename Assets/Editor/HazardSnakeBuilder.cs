@@ -4,6 +4,7 @@ using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
 using Unity.MLAgents.Sensors;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using Unity.InferenceEngine;
 using UnityEngine;
@@ -621,5 +622,39 @@ public static class HazardSnakeBuilder
         scenes.Add(new EditorBuildSettingsScene(TestScenePath, true));
         scenes.Add(new EditorBuildSettingsScene(TrainingScenePath, true));
         EditorBuildSettings.scenes = scenes.ToArray();
+    }
+
+    [MenuItem("Tools/Hazard Snake/Build Training Player (Windows, headless)", false, 30)]
+    public static void BuildTrainingPlayer()
+    {
+        string outputPath = Path.Combine(Directory.GetCurrentDirectory(), "Builds", "SnakeTraining", "SnakeTraining.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
+
+        // Training scene FIRST so the built player boots straight into the 16 arenas.
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[]
+            {
+                TrainingScenePath,
+                TestScenePath,
+            },
+            locationPathName = outputPath,
+            target = BuildTarget.StandaloneWindows64,
+            targetGroup = BuildTargetGroup.Standalone,
+            options = BuildOptions.None,
+        };
+
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        BuildSummary summary = report.summary;
+
+        Debug.Log("[HazardSnake] Training player build: " + summary.result +
+                  " (" + summary.totalSize + " bytes) -> " + outputPath);
+
+        if (summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+        {
+            // Batch-mode callers rely on a thrown exception to fail the process.
+            throw new System.InvalidOperationException(
+                "Training player build failed: " + summary.result);
+        }
     }
 }

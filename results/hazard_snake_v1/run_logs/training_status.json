@@ -1,0 +1,65 @@
+{
+    "SnakeBrain": {
+        "checkpoints": [
+            {
+                "steps": 399991,
+                "file_path": "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-399991.onnx",
+                "reward": 13.31818084960634,
+                "creation_time": 1796679160.118392,
+                "auxillary_file_paths": [
+                    "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-399991.pt"
+                ]
+            },
+            {
+                "steps": 449968,
+                "file_path": "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-449968.onnx",
+                "reward": 8.94749932270497,
+                "creation_time": 1796679265.1670115,
+                "auxillary_file_paths": [
+                    "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-449968.pt"
+                ]
+            },
+            {
+                "steps": 499950,
+                "file_path": "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-499950.onnx",
+                "reward": 3.619999885559082,
+                "creation_time": 1796679370.0835505,
+                "auxillary_file_paths": [
+                    "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-499950.pt"
+                ]
+            },
+            {
+                "steps": 500014,
+                "file_path": "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-500014.onnx",
+                "reward": 3.619999885559082,
+                "creation_time": 1796679370.1309574,
+                "auxillary_file_paths": [
+                    "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-500014.pt"
+                ]
+            },
+            {
+                "steps": 500014,
+                "file_path": "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-500014.onnx",
+                "reward": null,
+                "creation_time": 1796679830.9864762,
+                "auxillary_file_paths": [
+                    "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-500014.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500014,
+            "file_path": "results\\hazard_snake_v1\\SnakeBrain.onnx",
+            "reward": null,
+            "creation_time": 1796679830.9864762,
+            "auxillary_file_paths": [
+                "results\\hazard_snake_v1\\SnakeBrain\\SnakeBrain-500014.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.1.1+cpu"
+    }
+}
