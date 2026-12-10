@@ -53,7 +53,19 @@ run_logs/
 training_status.json
 
 # ML-Agents writes timer dumps into Assets/ on every Play session
-Assets/ML-Agents/Timers/
+Assets/ML-Agents/
+Assets/ML-Agents.meta
+
+# Local TensorBoard / trainer runtime logs (regenerated on every run)
+.tensorboard-info/
+run2_*.log
+tensorboard_*.log
+*_stdout.log
+*_stderr.log
+
+# Accidental duplicate of results/hazard_snake_v1/ copied under Assets/ by Unity import
+/Assets/hazard_snake_v1/
+Assets/hazard_snake_v1.meta
 
 # Keep exactly one curated inference model: Assets/Models/SnakeBrain.onnx
 /Assets/Models/*
