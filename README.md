@@ -13,7 +13,7 @@ drift out of sync with the scripts and can be rebuilt from a clean checkout at a
 | **Engine** | Unity 6000.6.11f1 |
 | **C# package** | `com.unity.ml-agents` 4.2.0 (Unity Inference Engine backend) |
 | **Trainer** | `mlagents` 1.1.0, PyTorch 2.1.1 on Python 3.10 |
-| **Policy in repo** | `Assets/Models/SnakeBrain.onnx` — 500,000-step PPO run |
+| **Policy in repo** | `Assets/Models/SnakeBrain.onnx` — v1 500,014-step PPO run (see comparison below) |
 
 ---
 
@@ -59,9 +59,12 @@ If PowerShell blocks scripts, use the `.cmd` launchers (they pass `-ExecutionPol
 | [`Assets/Scripts/SnakeAgent.cs`](Assets/Scripts/SnakeAgent.cs) | The agent: grid stepping, tail, food, rewards, observations, action mask, heuristic input. |
 | [`Assets/Scripts/HazardMover.cs`](Assets/Scripts/HazardMover.cs) | Continuous lane-sweeping hazard. |
 | [`Assets/Editor/HazardSnakeBuilder.cs`](Assets/Editor/HazardSnakeBuilder.cs) | Menu-driven generator: tags, layer, materials, prefabs and both scenes. |
-| [`Assets/Training/snake_config.yaml`](Assets/Training/snake_config.yaml) | PPO configuration, fixed hazard speed. |
+| [`Assets/Training/snake_config.yaml`](Assets/Training/snake_config.yaml) | PPO configuration (v1 baseline), fixed hazard speed. |
+| [`Assets/Training/snake_config_explore.yaml`](Assets/Training/snake_config_explore.yaml) | v2: higher exploration & larger batches (lr 5.0e-4, beta 1.5e-2, batch 256/4096). |
+| [`Assets/Training/snake_config_deep.yaml`](Assets/Training/snake_config_deep.yaml) | v3: deeper network & longer horizon (256×3, lr 1.5e-4, beta 2.0e-3, gamma 0.995). |
 | [`Assets/Training/snake_config_curriculum.yaml`](Assets/Training/snake_config_curriculum.yaml) | Same PPO config plus a `hazard_speed` curriculum. |
-| [`Assets/Models/SnakeBrain.onnx`](Assets/Models/SnakeBrain.onnx) | The trained policy this repo ships. |
+| [`Assets/Models/SnakeBrain.onnx`](Assets/Models/SnakeBrain.onnx) | The trained policy this repo ships (v1). |
+| `results/hazard_snake_v1/`, `results/hazard_snake_v2_explore/`, `results/hazard_snake_v3_deep/` | All three 500k-step runs: ONNX models, checkpoints and TensorBoard events for side-by-side comparison. |
 | [`Packages/manifest.json`](Packages/manifest.json) | Pins `com.unity.ml-agents` 4.2.0. |
 | `ProjectSettings/TagManager.asset` | Pre-seeds the `Wall`, `Food`, `Tail`, `Hazard` tags and the `SnakeAgent` layer. |
 | [`setup-training-env.ps1`](setup-training-env.ps1) | Builds or repairs the Python environment. |
@@ -198,10 +201,26 @@ Open <http://localhost:6006> and watch:
 * `Environment/Cumulative Reward` — should climb from strongly negative to positive.
 * `Environment/Episode Length` — a growing episode length means the snake survives longer.
 * `Losses/Policy Loss`, `Losses/Value Loss` — should trend down / stabilise.
+* `Policy/Entropy` — exploration strength over training.
 
-The committed model came from a single 500,000-step run: cumulative reward went from about 2 to
-about 12, and mean episode length from about 50 to about 130 grid moves. Its TensorBoard logs are
-in `results/hazard_snake_v1/` (ignored by git).
+#### Hyperparameter comparison (3 runs × 500k steps)
+
+All three runs are committed under `results/` — run `.\tensorboard.ps1`, tick all three
+runs on the left sidebar, and compare `Environment/Cumulative Reward`,
+`Environment/Episode Length` and `Policy/Entropy` overlaid on the same charts.
+
+| Run | Config | Changed vs v1 | Final steps | Final checkpoint* reward |
+| --- | --- | --- | ---: | ---: |
+| `hazard_snake_v1` | `snake_config.yaml` | baseline (lr 3.0e-4, beta 5.0e-3, batch 128/2048, 128×2, gamma 0.99) | 500,014 | 3.62 |
+| `hazard_snake_v2_explore` | `snake_config_explore.yaml` | lr 5.0e-4, beta 1.5e-2, batch 256, buffer 4096 | 500,024 | 14.97 |
+| `hazard_snake_v3_deep` | `snake_config_deep.yaml` | hidden 256, layers 3, lr 1.5e-4, beta 2.0e-3, gamma 0.995 | 500,013 | 14.05 |
+
+\* Last checkpoint reward recorded in each run's `run_logs/training_status.json`
+(smoothed mean episode reward at that checkpoint; TensorBoard shows the full curves).
+
+The shipped demo policy (`Assets/Models/SnakeBrain.onnx`) is the v1 model — byte-identical
+to `results/hazard_snake_v1/SnakeBrain.onnx`. Copy a v2/v3 `.onnx` into `Assets/Models/`
+and point `SnakeArena.unity`'s **Model** field at it to demo either alternative live.
 
 ### Curriculum (optional, recommended if the snake hides in a corner)
 
